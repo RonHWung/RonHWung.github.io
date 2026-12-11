@@ -1,10 +1,12 @@
-// From nadir to zenith. Near the poles, fewer azimuths cover the same arc.
-export const rings = [1, 8, 16, 24, 32, 40, 48, 56, 64, 64, 64, 56, 48, 40, 32, 24, 16, 8, 1];
-// True intermediate camera poses in the lower-resolution drag sheets.
-export const motionRings = Array.from({length:2*rings.length-1}, (_,i) => {
-  if (i === 0 || i === 2*rings.length-2) return 1;
-  return 2*rings[Math.min(rings.length-2, Math.max(1, Math.round(i/2)))];
-});
-export const tileSize = 448;
-export const tilesPerSheet = 4;
-export const frameName = (ring, index) => 'r' + ring + '-' + index;
+﻿export const rings = [1,8,12,16,24,32,40,32,24,16,12,8,1];
+export const pitchStep = 15;
+export const frameName = (ring,index) => 'r'+ring+'-'+index;
+export const names = ['start','face',...rings.flatMap((count,ring)=>
+  Array.from({length:count},(_,index)=>frameName(ring,index)))];
+export const presets = {
+  front:{yaw:0,pitch:0,name:'r6-0'}, side:{yaw:90,pitch:0,name:'r6-10'},
+  back:{yaw:180,pitch:0,name:'r6-20'}, high:{yaw:45,pitch:45,name:'r9-2'},
+  low:{yaw:45,pitch:-45,name:'r3-2'}, top:{yaw:0,pitch:90,name:'r12-0'},
+  bottom:{yaw:0,pitch:-90,name:'r0-0'}, face:{yaw:36.58,pitch:1.1,name:'face'},
+  start:{yaw:36.58,pitch:1.1,name:'start'}
+};

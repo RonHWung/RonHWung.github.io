@@ -1,7 +1,8 @@
 import { access, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
-import { rings, motionRings, frameName } from '../public/character-viewer/views.js';
+import { createHash } from 'node:crypto';
+import { names, presets } from '../public/character-viewer/views.js';
 
 const outputRoot = path.resolve('dist');
 
@@ -60,16 +61,31 @@ const problems = [];
 const expectedCharacter = new Set(['media/character/overlook/cover-sm.webp', 'media/character/overlook/cover-lg.webp',
   'media/character/ronghuang-reference-sm.webp', 'media/character/ronghuang-reference-lg.webp']);
 const publicModels = new Set(['models/ronghuang-atlas.glb', 'models/ronghuang-atlas-mobile-v1.glb']);
-const views = ['frames/start.webp', 'frames/face.webp'];
-for (const [ring,count] of rings.entries()) {
-  for (let i=0;i<count;i++) views.push(`frames/${frameName(ring,i)}.webp`);
+const folder=path.join(outputRoot,'character-viewer/stops-v1');
+const groups=JSON.parse(await readFile(path.join(folder,'index.json'),'utf8'));
+const ids=groups.flatMap(g=>g.names);
+if(ids.length!==228 || names.some(n=>!ids.includes(n)) || groups[0].names.length!==9 ||
+   Object.values(presets).some(p=>!groups[0].names.includes(p.name))) throw Error('Invalid stop layout');
+const viewerFiles=new Set(['viewer.html','angles.js','views.js','view-store.js','interpolate.js','stops-v1/index.json']
+  .map(n=>'character-viewer/'+n));
+let imageBytes=0;
+for(const g of groups){
+  if(!/^views-[a-f0-9]{16}\.pack$/.test(g.file)) throw Error('Invalid image pack name');
+  const data=await readFile(path.join(folder,g.file));
+  const hash=createHash('sha256').update(data).digest('hex').slice(0,16);
+  if(g.file!=='views-'+hash+'.pack' || g.bytes!==data.length || data.readUInt32LE(0)!==g.names.length) throw Error(g.file);
+  let at=4*(g.names.length+1);
+  for(let i=0;i<g.names.length;i++){
+    const size=data.readUInt32LE(4+4*i);
+    if(data.toString('ascii',at,at+4)!=='RIFF' || data.toString('ascii',at+8,at+12)!=='WEBP' ||
+       data.readUInt32LE(at+4)+8!==size) throw Error('Unexpected frame in '+g.file);
+    at+=size;
+  }
+  if(at!==data.length) throw Error('Unexpected trailing data');
+  imageBytes+=data.length;
+  viewerFiles.add('character-viewer/stops-v1/'+g.file);
 }
-for (const profile of ['compact','large']) {
-  for (const zone of ['mid','up','down']) views.push(`spin-v1/${profile}-${zone}.webp`);
-  for (const ring of motionRings.keys()) views.push(`spin-v1/${profile}-${ring}.pack`);
-}
-const viewerFiles = new Set(['viewer.html', 'angles.js', 'views.js', 'motion-cache.js', ...views]
-  .map(name => `character-viewer/${name}`));
+if(imageBytes>19*1048576) throw Error('Character images exceed 19 MiB');
 for (const file of files) {
   const relative = path.relative(outputRoot, file).split(path.sep).join('/');
   if (relative.startsWith('media/character/') && !expectedCharacter.delete(relative)) {

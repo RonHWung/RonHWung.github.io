@@ -21,25 +21,37 @@
     :focus-visible { outline:2px solid #9cf0df; outline-offset:-3px }
     p { margin:0; font-size:.82rem; text-align:center; color:#cedada }
     #status:not(:empty) { position:absolute; bottom:6px; background:#17262f; padding:3px 9px }
+    #loading { position:absolute; inset:0; display:grid; place-content:center; justify-items:center; gap:8px; background:#17262fe8; cursor:default }
+    #loading[hidden] { display:none }
+    #loading.compact { inset:auto 8px 8px auto; gap:2px; padding:6px 10px; border-radius:6px; font-size:.78rem; pointer-events:none }
+    #loading.compact progress { width:100%; height:6px }
+    #loading.compact button { pointer-events:auto }
+    #loading progress { width:min(240px,65vw); accent-color:#97ded9 }
+    #amount { font-variant-numeric:tabular-nums }
   </style>
 </head>
 <body>
   <main id="stage" tabindex="0" aria-label="角色多角度图片，方向键切换视角，加减键缩放，Home 复位" aria-describedby="help">
     <div id="layer">
-      <img id="picture" src="./frames/start.webp" width="1920" height="1920" alt="茸磺 · 前斜全身" draggable="false">
+      <img id="picture" src="/media/character/overlook/cover-sm.webp" width="1920" height="1920" alt="茸磺 · 前斜全身" draggable="false">
       <canvas id="motion" width="448" height="448" aria-hidden="true" hidden></canvas>
     </div>
     <span id="status" role="status"></span>
+    <div id="loading">
+      <strong id="load-label" role="status">正在准备全屏图片</strong>
+      <progress id="load-progress" aria-labelledby="load-label"></progress>
+      <p id="amount"></p>
+      <button type="button" id="retry" hidden>继续加载</button>
+    </div>
   </main>
-  <footer>
+  <footer inert>
     <div class="views" role="group" aria-label="快捷视角">
       <button data-view="front">正面</button><button data-view="side">侧面</button><button data-view="back">背面</button>
       <button data-view="high">俯视</button><button data-view="low">仰视</button><button data-view="top">正顶</button><button data-view="bottom">正底</button>
       <button data-view="face">面部</button><button data-view="start">复位</button>
-      <button id="preload" type="button">预载全部转动视角</button>
     </div>
     <p id="help">横拖环绕 · 纵拖俯仰 · 滚轮或捏合缩放 · 右拖或双指平移</p>
   </footer>
-  <script type="module" src="./angles.js?v=2"></script>
+  <script type="module" src="./angles.js?v=stops1"></script>
 </body>
 </html>
