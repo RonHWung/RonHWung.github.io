@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CharacterTurntable from '../components/CharacterTurntable.astro';
+---
+
+<BaseLayout title="辨认一只茸磺" description="认识茸磺，一只带着八处液体星空印痕、蓝紫火尾和一对小翼的毛毛龙。">
+  <header class="page-intro character-intro">
+    <div>
+      <p class="eyebrow">CHARACTER FILE · 001</p>
+      <h1>茸磺</h1>
+      <p class="lead">一只没有复杂世界观、但有一身鲜明颜色的毛毛龙。角色从画里出发，也被亲手做成了现实中的兽装。</p>
+    </div>
+    <aside class="page-intro__note">
+      <p class="eyebrow">QUICK FACTS</p>
+      <p><strong>种族</strong>　毛毛龙<br /><strong>生日</strong>　5 月 22 日<br /><strong>称呼</strong>　茸磺 / RonHWung</p>
+    </aside>
+  </header>
+
+  <section class="character-sheet">
+    <div class="reference-frame">
+      <span class="tape" aria-hidden="true"></span>
+      <CharacterTurntable />
+    </div>
+    <div class="character-copy">
+      <p class="eyebrow">WHY THIS NAME?</p>
+      <h2>硫磺里，恰好藏着一小撮 <em>fur</em>。</h2>
+      <p>龙为什么能喷火呢？也许是因为吃下了许多含硫磺元素的矿石。硫磺的英文 <em>sulfur</em> 里又恰好藏着 <em>fur</em>——于是取“茸”与“磺”，合成了听起来很顺口的名字。</p>
+      <p>尾尖的蓝紫火焰烧成一簇簇毛穗的样子，正好把「茸」和「磺」放在一起。</p>
+      <p>茸磺暂时没有一套必须遵守的宏大世界观。比起先写完设定，更喜欢让画、兽装和经历一点点为角色增加新的侧面。</p>
+    </div>
+  </section>
+
+  <section class="page-section feature-section">
+    <div class="feature-title">
+      <p class="eyebrow">APPEARANCE NOTES</p>
+      <h2>辨认一只茸磺</h2>
+    </div>
+    <div class="feature-list">
+      <article data-interactive><h3>草黄与八处印痕</h3><p>身体以<em class="tag-ochre">温暖的草黄色</em>为主，脸部和腹部留白。<em class="tag-teal">双前臂、双小腿、双腰侧和背部左右</em>各有一道液体星空印痕。四肢的印痕边缘偶有<em class="tag-plum">细小的液体星空滴</em>浮起，带着一点火。</p></article>
+      <article data-interactive><h3>液体星空、火尾与小翼</h3><p>两侧腰纹流出多股液体星空，<em class="tag-plum">在身后汇成长尾</em>，尾背和尾尖燃起<em class="tag-blue">蓝紫色的火穗</em>。背上两道印痕也流出同样的液体星空，伸成<em class="tag-teal">一对小翼的翼指</em>，火焰在指间铺成薄薄的翼膜。星点和青紫色流纹贯穿印痕、翼指与尾巴。</p></article>
+      <article data-interactive><h3>从薄荷青到蓝紫的长毛</h3><p>头发从<em class="tag-teal">薄荷青过渡到青蓝</em>，长发梢带着蓝紫和粉色。两束披肩发垂在身前，<em class="tag-blue">后脑扎着小狼尾</em>，蓝色圆眉呼应头发的青蓝。</p></article>
+      <article data-interactive><h3>虹彩的眼睛与琉璃角</h3><p><em class="tag-teal">虹膜在蓝绿之间变化</em>，衬着紫红色的瞳孔。一对<em class="tag-plum">蓝紫琉璃角</em>从较实的角根渐渐透亮，角心浮着<em class="tag-blue">青色星云</em>。</p></article>
+    </div>
+  </section>
+
+  <section class="page-section palette-section">
+    <div>
+      <p class="eyebrow">COLOR SWATCHES</p>
+      <h2>设定图里的基础色</h2>
+      <p>基础毛色取自原设定色卡。火焰和晶角的颜色也会随光线变化。</p>
+      <a class="text-link" href="/media/character/ronghuang-reference-lg.webp">查看原设定图 ↗</a>
+    </div>
+    <div class="swatches" aria-label="茸磺配色色卡">
+      <div style="--swatch:#FEB2AE"><i></i><strong>#FEB2AE</strong><span>珊瑚粉</span></div>
+      <div style="--swatch:#FFEE5A"><i></i><strong>#FFEE5A</strong><span>日光黄</span></div>
+      <div style="--swatch:#A1FBA3"><i></i><strong>#A1FBA3</strong><span>新芽绿</span></div>
+      <div style="--swatch:#51D9CC"><i></i><strong>#51D9CC</strong><span>薄荷青</span></div>
+      <div style="--swatch:#1AC4F5"><i></i><strong>#1AC4F5</strong><span>明亮蓝</span></div>
+      <div class="liquid-space"><i></i><strong>LIQUID STARS</strong><span>液体星空</span></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .character-sheet {
+    display: grid;
+    grid-template-columns: 1.12fr .88fr;
+    align-items: center;
+    gap: clamp(45px, 8vw, 110px);
+    padding: 50px 0 110px;
+  }
+
+  .reference-frame {
+    position: relative;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 18px 46px 22px 42px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .reference-frame .tape { position:absolute; top:-13px; left:42%; z-index:2; width:110px; height:30px; background:rgba(255,255,255,.68); transform:rotate(4deg); pointer-events:none; }
+  .character-copy h2, .feature-title h2, .palette-section h2 { font-family:var(--font-serif); font-size:clamp(2.3rem,5vw,4.8rem); font-weight:620; letter-spacing:-.05em; }
+  .character-copy h2 em { color:var(--violet); font-style:normal; }
+  .character-copy > p:not(.eyebrow) { color:var(--ink-soft); font-size:1.04rem; }
+  .feature-section { display:grid; grid-template-columns:.7fr 1.3fr; gap:70px; }
+  .feature-list { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .feature-list article { padding:28px; border:1px solid var(--line); border-radius:var(--radius-md); background:rgba(255,253,247,.65); }
+  .feature-list h3 { margin:0 0 10px; font-family:var(--font-serif); font-size:1.45rem; }
+  .feature-list p { margin:0; color:var(--ink-soft); font-size:.88rem; }
+  .palette-section { display:grid; grid-template-columns:.7fr 1.3fr; gap:70px; }
+  .palette-section > div:first-child > p:last-child { color:var(--ink-soft); }
+  .swatches { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .swatches > div { padding:10px 10px 16px; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
+  .swatches i { display:block; height:96px; margin-bottom:12px; border-radius:10px; background:var(--swatch); }
+  .feature-list em { font-style:normal; font-weight:660; }
+  .tag-ochre { color:#79541d; }
+  .tag-teal { color:#286851; }
+  .tag-plum { color:#6e4b83; }
+  .tag-blue { color:#36598b; }
+  .swatches .liquid-space i { background:radial-gradient(circle at 24% 30%,#fff 0 1px,transparent 2px),radial-gradient(circle at 70% 62%,#a1fba3 0 2px,transparent 3px),radial-gradient(circle at 52% 18%,#51d9cc 0 1px,transparent 2px),linear-gradient(135deg,#091632,#173f69 35%,#442273 68%,#0f8da4); background-size:31px 31px,47px 47px,37px 37px,auto; }
+  .swatches strong, .swatches span { display:block; }
+  .swatches strong { font-size:.76rem; letter-spacing:.06em; }
+  .swatches span { color:var(--ink-soft); font-size:.7rem; }
+
+  @media (max-width: 760px) {
+    .character-sheet, .feature-section, .palette-section { grid-template-columns:1fr; gap:42px; }
+    .feature-list, .swatches { grid-template-columns:repeat(2,1fr); }
+  }
+</style>

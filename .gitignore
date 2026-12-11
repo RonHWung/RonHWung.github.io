@@ -1,0 +1,27 @@
+node_modules/
+.pnpm-store/
+dist/
+.astro/
+.DS_Store
+Thumbs.db
+*.log
+art/*.blend
+art/*.blend1
+art/__pycache__/
+test-results/
+playwright-report/
+
+# Local workbench and development records
+/LOCAL-REVIEW.md
+/development-log/
+/art/
+/.private/
+/workbench-private/
+
+# Private local previews and QA
+/preview-local.cmd
+/scripts/preview-dev.mjs
+/scripts/preview-local.mjs
+/scripts/review-*.mjs
+/tests/
+/playwright.config.ts

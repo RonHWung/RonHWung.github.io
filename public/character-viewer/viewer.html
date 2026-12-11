@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从不同角度查看茸磺的角色定格与面部细节。">
+  <title>茸磺 · 多角度展示</title>
+  <style>
+    :root { color-scheme:dark; font:15px/1.5 system-ui,sans-serif; color:#eef6f7; background:#17262f }
+    * { box-sizing:border-box }
+    body { height:100dvh; margin:0; display:grid; grid-template-rows:minmax(0,1fr) auto }
+    #stage { position:relative; overflow:hidden; display:grid; place-items:center; container-type:size; background:#263641; border-radius:8px; touch-action:none; cursor:grab; user-select:none }
+    #stage:active { cursor:grabbing }
+    #layer { position:relative; width:min(100cqw,100cqh); aspect-ratio:1; pointer-events:none }
+    #layer > :is(img,canvas) { position:absolute; inset:0; width:100%; height:100% }
+    #layer [hidden] { display:none }
+    footer { display:grid; justify-items:center; gap:5px; padding:6px }
+    .views { display:flex; flex-wrap:wrap; justify-content:center; gap:5px }
+    button { min-width:44px; min-height:44px; padding:4px 10px; background:#283d47; color:inherit; border:1px solid #7e999f; border-radius:6px; cursor:pointer }
+    button[aria-pressed="true"] { border-color:#97ded9; background:#33565a }
+    :focus-visible { outline:2px solid #9cf0df; outline-offset:-3px }
+    p { margin:0; font-size:.82rem; text-align:center; color:#cedada }
+    #status:not(:empty) { position:absolute; bottom:6px; background:#17262f; padding:3px 9px }
+  </style>
+</head>
+<body>
+  <main id="stage" tabindex="0" aria-label="角色多角度图片，方向键切换视角，加减键缩放，Home 复位" aria-describedby="help">
+    <div id="layer">
+      <img id="picture" src="./frames/start.webp" width="1920" height="1920" alt="茸磺 · 前斜全身" draggable="false">
+      <canvas id="motion" width="448" height="448" aria-hidden="true" hidden></canvas>
+    </div>
+    <span id="status" role="status"></span>
+  </main>
+  <footer>
+    <div class="views" role="group" aria-label="快捷视角">
+      <button data-view="front">正面</button><button data-view="side">侧面</button><button data-view="back">背面</button>
+      <button data-view="high">俯视</button><button data-view="low">仰视</button><button data-view="top">正顶</button><button data-view="bottom">正底</button>
+      <button data-view="face">面部</button><button data-view="start">复位</button>
+    </div>
+    <p id="help">横拖环绕 · 纵拖俯仰 · 滚轮或捏合缩放 · 右拖或双指平移</p>
+  </footer>
+  <script type="module" src="./angles.js"></script>
+</body>
+</html>

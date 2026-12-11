@@ -1,0 +1,63 @@
+---
+const root = '/media/character/overlook';
+---
+
+<div class="scene" data-character-scene>
+  <a class="scene-cover" href={`${root}/cover-lg.webp`} data-scene-open
+    aria-haspopup="dialog" aria-label="全屏观察茸磺">
+    <img src={`${root}/cover-sm.webp`} srcset={`${root}/cover-sm.webp 960w, ${root}/cover-lg.webp 1920w`}
+      sizes="(max-width: 760px) 90vw, 51vw" width="1920" height="1920" fetchpriority="high" decoding="async"
+      alt="茸磺舒展双臂、屈膝，尾巴向身后卷起" />
+    <span>多角度查看 <span aria-hidden="true">↗</span></span>
+  </a>
+  <dialog class="scene-dialog" data-scene-dialog aria-label="茸磺 · 角色展示">
+    <header>
+      <h2>茸磺 · 角色展示</h2>
+      <button aria-label="关闭多角度展示" type="button" data-scene-close autofocus>关闭 <span aria-hidden="true">×</span></button>
+    </header>
+    <iframe data-scene-frame title="茸磺的多角度图片"></iframe>
+  </dialog>
+</div>
+
+<script is:inline>
+  const root = document.querySelector('[data-character-scene]');
+  const trigger = root?.querySelector('[data-scene-open]');
+  const dialog = root?.querySelector('[data-scene-dialog]');
+  const frame = root?.querySelector('[data-scene-frame]');
+  if (trigger && dialog && frame && typeof dialog.showModal === 'function') {
+    let overflow = '';
+    trigger.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      if (dialog.open) return;
+      overflow = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
+      frame.src = '/character-viewer/viewer.html';
+      dialog.showModal();
+    });
+    root?.querySelector('[data-scene-close]')?.addEventListener('click', () => dialog.close());
+    window.addEventListener('message', event => {
+      if (dialog.open && event.origin === location.origin && event.source === frame.contentWindow && event.data === 'character-viewer-close') dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      frame.removeAttribute('src');
+      document.documentElement.style.overflow = overflow;
+      trigger.focus({ preventScroll:true });
+    });
+  }
+</script>
+
+<style>
+  .scene-cover { position:relative; display:block; overflow:hidden; border-radius:10px 34px 12px 28px; background:#263641; }
+  .scene-cover img { display:block; width:100%; height:auto; }
+  .scene-cover > span { position:absolute; bottom:14px; right:14px; padding:9px 14px; border:1px solid #eff9f281; background:#1a2b34e8; color:#eff9f2; font-size:.86rem; font-weight:650; }
+  .scene-cover:focus-visible { outline:3px solid var(--tech-bright); outline-offset:4px; }
+  .scene-dialog:not([open]) { display:none; }
+  .scene-dialog { position:fixed; inset:0; margin:0; box-sizing:border-box; max-width:none; max-height:none; width:100%; height:100%; height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr); gap:6px; border:0; padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); background:#17262f; color:#eff9f2; }
+  .scene-dialog::backdrop { background:#17262f; }
+  .scene-dialog header { display:flex; gap:12px; align-items:center; justify-content:space-between; }
+  .scene-dialog h2 { margin:0; font:650 clamp(1rem,3vw,1.35rem)/1.3 var(--font-display); }
+  .scene-dialog button { min-width:44px; min-height:44px; border:1px solid #819ca9; border-radius:6px; background:#283c47; color:#eff9f2; cursor:pointer; padding:5px 12px; font:inherit; }
+  .scene-dialog button:focus-visible { outline:2px solid #9cf0df; outline-offset:2px; }
+  .scene-dialog iframe { width:100%; height:100%; min-height:0; border:0; }
+</style>
