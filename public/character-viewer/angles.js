@@ -1,4 +1,6 @@
-import {rings, motionRings, tileSize, tilesPerSheet, frameName} from './views.js';
+import {rings, motionRings, tileSize, frameName} from './views.js';
+
+import {motionCache} from './motion-cache.js';
 
 const stage = document.querySelector('#stage');
 const layer = document.querySelector('#layer');
@@ -16,9 +18,10 @@ let special = 'start', selected = 'start', displayed = 'start', request = 0, idl
 let zoom = 1, panX = 0, panY = 0, roll = 0;
 let hdRequest = 0, drawn = '';
 let resting = true;
-const sheets = new Map();
-const pending = new Map();
-const failed = new Set();
+let repaint = 0;
+const cachedFrame = motionCache(() => {
+  if (!repaint) repaint=requestAnimationFrame(()=>{repaint=0;showSheet();});
+}, document.querySelector('#preload'));
 
 function angle() {
   const ring = clamp(Math.round((pitch + 90) / 10),0,rings.length-1);
@@ -47,29 +50,20 @@ function showSheet() {
   const band = resting ? a.ring*2 : clamp(Math.round((pitch+90)/5),0,motionRings.length-1);
   const count = motionRings[band];
   const index = resting ? a.index*count/rings[a.ring] : Math.round(wrap(yaw)*count/360)%count;
-  const sheetKey = 'm'+band+'-'+Math.floor(index/tilesPerSheet);
-  const cellKey = band+'-'+index;
-  const sheet = sheets.get(sheetKey);
-  if (!sheet) {
-    if (pending.has(sheetKey) || pending.size >= 2 || failed.has(sheetKey)) return;
-    const img = new Image();
-    img.src = './motion/'+sheetKey+'.webp';
-    pending.set(sheetKey,img);
-    img.decode().then(()=>{
-      sheets.set(sheetKey,img);
-      if(sheets.size>6) sheets.delete(sheets.keys().next().value);
-    }).catch(()=>failed.add(sheetKey)).finally(()=>{pending.delete(sheetKey);showSheet();});
-    return;
-  }
-  if (drawn !== cellKey) {
-    const tile = index % tilesPerSheet;
+  const frame=cachedFrame(band,index);
+  if(!frame) return;
+  if(drawn!==frame.key) {
+    const {image,cell,columns,size}=frame;
     paint.clearRect(0,0,tileSize,tileSize);
-    paint.drawImage(sheet,(tile%2)*tileSize,Math.floor(tile/2)*tileSize,tileSize,tileSize,0,0,tileSize,tileSize);
-    drawn = cellKey;
+    paint.drawImage(image,(cell%columns)*size,Math.floor(cell/columns)*size,size,size,0,0,tileSize,tileSize);
+    drawn=frame.key;
   }
-  picture.hidden = true; motion.hidden = false; roll = count===1 ? (band===0?-yaw:yaw) : 0; transform();
+  picture.hidden=true; motion.hidden=false;
+  roll=motionRings[frame.band]===1 ? (frame.band===0?-yaw:yaw) : 0;
+  transform();
 }
 async function sharpen() {
+  if (pointers.size && !special) return;
   const a = angle(), ticket = ++hdRequest;
   resting = true; showSheet();
   if (displayed !== a.name) {
@@ -158,7 +152,7 @@ stage.addEventListener('pointermove',event=>{
     panX+=point.x-prev.x;panY+=point.y-prev.y;transform();
   } else if(point.x!==prev.x||point.y!==prev.y) orbit(point.x-prev.x,point.y-prev.y);
 });
-stage.addEventListener('lostpointercapture',e=>{pointers.delete(e.pointerId);if(!pointers.size) panMode=false;});
+stage.addEventListener('lostpointercapture',e=>{pointers.delete(e.pointerId);if(!pointers.size) {panMode=false;if(!resting && !request){clearTimeout(idle);idle=setTimeout(sharpen,120);}}});
 stage.addEventListener('contextmenu',e=>e.preventDefault());
 stage.addEventListener('wheel',e=>{
   e.preventDefault();

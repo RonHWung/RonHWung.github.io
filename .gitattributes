@@ -3,6 +3,7 @@
 *.jpeg binary
 *.png binary
 *.webp binary
+*.pack binary
 *.woff2 binary
 *.wasm binary
 *.glb binary

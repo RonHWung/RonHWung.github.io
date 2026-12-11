@@ -1,7 +1,7 @@
 import { access, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
-import { rings, motionRings, frameName, tilesPerSheet } from '../public/character-viewer/views.js';
+import { rings, motionRings, frameName } from '../public/character-viewer/views.js';
 
 const outputRoot = path.resolve('dist');
 
@@ -64,10 +64,11 @@ const views = ['frames/start.webp', 'frames/face.webp'];
 for (const [ring,count] of rings.entries()) {
   for (let i=0;i<count;i++) views.push(`frames/${frameName(ring,i)}.webp`);
 }
-for (const [ring,count] of motionRings.entries()) {
-  for (let i=0;i<Math.ceil(count/tilesPerSheet);i++) views.push(`motion/m${ring}-${i}.webp`);
+for (const profile of ['compact','large']) {
+  for (const zone of ['mid','up','down']) views.push(`spin-v1/${profile}-${zone}.webp`);
+  for (const ring of motionRings.keys()) views.push(`spin-v1/${profile}-${ring}.pack`);
 }
-const viewerFiles = new Set(['viewer.html', 'angles.js', 'views.js', ...views]
+const viewerFiles = new Set(['viewer.html', 'angles.js', 'views.js', 'motion-cache.js', ...views]
   .map(name => `character-viewer/${name}`));
 for (const file of files) {
   const relative = path.relative(outputRoot, file).split(path.sep).join('/');
